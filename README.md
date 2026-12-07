@@ -4,10 +4,12 @@
 
 # One Perfect Dish: The Indonesian Recipe
 
-My entry is Soto Ayam Lamongan — a golden turmeric chicken soup from East Java, served over rice vermicelli with shredded cabbage, a boiled egg, fried shallots and lime. The recipe gives exact amounts for four bowls and the one smell that tells you the spice paste is ready: a market at dawn, oil turned gold.
+An entry for the [make.fun](https://make.fun) bounty **One Perfect Dish: The Indonesian Recipe**: one dish, cooked right.
 
-Run `python3 main.py` and it writes the recipe to `entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`).
+`main.py` writes the recipe to `/output/entry.txt`:
 
-Built for the [One Perfect Dish: The Indonesian Recipe](https://make.fun/bounty/u-rainaaprilia-one-perfect-dish-the-indonesian-recipe-c9fc5ad3) bounty on make.fun.
+> NASI GORENG: THE WOK THAT NEVER SLEEPS — a screaming-hot wok, yesterday's cold rice, kecap manis, and a fried egg on top, served on a banana leaf with kerupuk.
 
-One bowl, four servings, zero shortcuts on the spice paste.
+Run it with `python3 main.py`.
+
+The dish: nasi goreng — Indonesia's midnight street-food classic, built on day-old rice and a wok hot enough to breathe fire.
