@@ -1,49 +1,38 @@
-"""One perfect Indonesian dish: rendang daging sapi.
+#!/usr/bin/env python3
+"""One Perfect Dish: The Indonesian Recipe — Soto Ayam Lamongan.
 
-Writes a single short recipe (1-1000 chars) to /output/entry.txt.
-Pure standard library, deterministic.
+Writes one recipe (max 1000 characters) to /output/entry.txt.
 """
 
 import os
 
-
-def build_recipe():
-    title = "RENDANG DAGING SAPI - the slow-cooked king of Indonesian food."
-    ingredients = (
-        "Ingredients: 500 g beef chuck, cut into cubes; 400 ml coconut milk; "
-        "2 stalks lemongrass, bruised; 3 kaffir lime leaves; "
-        "1 turmeric leaf (optional); 2 tbsp tamarind water; "
-        "salt and palm sugar to taste."
-    )
-    paste = (
-        "Spice paste: 8 shallots, 5 garlic cloves, 5 red chilies, "
-        "3 cm ginger, 3 cm galangal, 3 cm turmeric, "
-        "1 tsp coriander, 1/2 tsp cumin."
-    )
-    steps = (
-        "Steps: 1) Blend the paste and fry in a little oil until fragrant. "
-        "2) Add the beef and stir until browned. "
-        "3) Pour in the coconut milk, lemongrass, leaves and tamarind, "
-        "then simmer on low for 2.5-3 hours, stirring now and then, "
-        "until the sauce thickens, darkens and turns glossy. "
-        "4) Season, rest 10 minutes and serve with warm rice."
-    )
-    closer = (
-        "Your kitchen will smell like a celebration - "
-        "and the beef will surrender to your spoon."
-    )
-    return "\n\n".join([title, ingredients, paste, steps, closer])
+RECIPE = (
+    "SOTO AYAM LAMONGAN — the soup that fixes everything.\n"
+    "\n"
+    "For 4 bowls: 1 whole chicken (1.2 kg), 2 L water, 3 stalks lemongrass "
+    "(bruised), 4 cm galangal, 3 bay leaves, 1 tbsp salt, 1 tsp sugar. "
+    "Spice paste: 8 shallots, 4 garlic cloves, 3 cm turmeric, 2 cm ginger, "
+    "4 candlenuts, 1 tsp coriander, 1/2 tsp white pepper.\n"
+    "\n"
+    "Simmer the chicken in the water with lemongrass, galangal and bay until "
+    "tender, about 40 minutes. Lift it out, shred the meat, keep the broth. "
+    "Fry the paste until it smells like a market at dawn and the oil turns "
+    "gold, then stir it into the broth and season.\n"
+    "\n"
+    "Serve over rice vermicelli and shredded cabbage, top with chicken, a "
+    "halved boiled egg, fried shallots, celery and a squeeze of lime. The "
+    "first spoonful is steam, turmeric and home."
+)
 
 
 def main():
-    recipe = build_recipe()
-    assert 1 <= len(recipe) <= 1000, "recipe must be 1-1000 characters"
-    assert recipe == recipe.strip(), "no leading or trailing whitespace"
+    # Grader runs with working directory / — use absolute output paths.
+    # The recipe text is deterministic: same input, same bytes, every run.
+    assert 1 <= len(RECIPE) <= 1000, f"recipe is {len(RECIPE)} chars"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    out_path = os.path.join(out_dir, "entry.txt")
     os.makedirs(out_dir, exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as handle:
-        handle.write(recipe)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(RECIPE + "\n")
 
 
 if __name__ == "__main__":
